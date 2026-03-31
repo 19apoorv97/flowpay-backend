@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: flowpay-backend
+  profiles:
+    active: dev
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+  jpa:
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:flowpay-dev-secret-key-must-be-at-least-256-bits-long-for-hs256-algorithm}
+    access-token-expiry: 900000
+    refresh-token-expiry: 604800000
+  pool:
+    liquidity-green-threshold: 15.0
+    liquidity-red-threshold: 5.0
+    minimum-liquid-reserve-percent: 20.0
+    minimum-bond-investment: 10000
+  bond:
+    mock-rate: 12.0
+    default-tenure-months: 12
+  cashback:
+    user-share-percent: 60.0
+    platform-share-percent: 40.0
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:3001,${FRONTEND_URL:}
+  mail:
+    from: noreply@flowpay.com
+    admin-email: admin@flowpay.com
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+  default-produces-media-type: application/json
